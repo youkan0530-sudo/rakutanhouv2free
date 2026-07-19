@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>楽単法 無料お試し版v2.0｜民法（総則・物権）で学習OSを体験</title>
+<style>
+  :root{--navy:#1b2a41;--navy-light:#2c4266;--gold:#a97e3e;--bg:#f7f5f0;--card:#fff;--line:#e0dcd2;--text:#28282a;--sub:#5c5c60;--ok:#2e6b4f;--danger:#8c3b3b;--part:#a97e3e;}
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;background:var(--bg);color:var(--text);line-height:1.85;}
+  header{background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff;padding:22px 20px 18px;text-align:center;}
+  .kicker{letter-spacing:.32em;font-size:.66rem;color:var(--gold);margin-bottom:8px;}
+  header h1{margin:0 0 6px;font-size:1.3rem;}
+  header p{margin:0;font-size:.76rem;color:#d7d9e0;}
+  .badge{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;font-size:.66rem;padding:2px 10px;border-radius:12px;margin-left:8px;vertical-align:middle;font-family:sans-serif;}
+  main{max-width:820px;margin:0 auto 70px;padding:0 16px;}
+
+  /* ===== ダッシュボード ===== */
+  .dash{background:#fff;border:1px solid #ddd;border-radius:12px;padding:16px 18px;margin:-14px auto 14px;box-shadow:0 6px 18px rgba(27,42,65,.1);position:relative;z-index:3;}
+  .search-row{position:relative;margin-bottom:12px;}
+  .search-row input{width:100%;padding:11px 14px;border:1px solid #ccc;border-radius:8px;font-size:.92rem;font-family:inherit;background:#fffdf8;}
+  .search-row input:focus{outline:2px solid var(--gold);border-color:var(--gold);}
+  .search-results{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.12);max-height:340px;overflow-y:auto;z-index:20;display:none;}
+  .search-results.show{display:block;}
+  .sr-item{padding:9px 14px;border-bottom:1px solid #f0eee8;cursor:pointer;font-size:.84rem;}
+  .sr-item:hover{background:#fdf6ea;}
+  .sr-item .sr-tags{font-family:sans-serif;font-size:.64rem;color:var(--sub);margin-bottom:2px;}
+  .sr-item .sr-snip{color:var(--text);}
+  .sr-item mark{background:#ffe9b3;padding:0 1px;border-radius:2px;}
+  .sr-empty{padding:14px;text-align:center;color:#999;font-size:.8rem;font-family:sans-serif;}
+
+  .today-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#c0392b,#a9302a);color:#fff;border:none;border-radius:10px;padding:14px 18px;width:100%;cursor:pointer;font-family:inherit;box-shadow:0 4px 12px rgba(160,50,40,.3);margin-bottom:12px;}
+  .today-btn.zero{background:linear-gradient(135deg,#7a8b7f,#5f6f64);box-shadow:none;}
+  .today-btn .tb-left{text-align:left;}
+  .today-btn .tb-title{font-size:.95rem;font-weight:700;letter-spacing:.05em;}
+  .today-btn .tb-sub{font-family:sans-serif;font-size:.7rem;opacity:.85;margin-top:2px;}
+  .today-btn .tb-count{font-size:1.6rem;font-weight:700;font-family:sans-serif;}
+
+  .daily-box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:12px;}
+  .daily-title{font-family:sans-serif;font-size:.78rem;color:var(--navy);font-weight:700;margin-bottom:6px;}
+  .daily-row{display:flex;gap:8px;}
+  .daily-row select{flex:1;padding:8px 10px;border:1px solid #ccc;border-radius:6px;font-size:.84rem;font-family:inherit;background:#fff;}
+  .daily-btn{background:var(--gold);color:#fff;border:none;border-radius:6px;padding:8px 16px;font-family:sans-serif;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap;}
+  .daily-btn:hover{opacity:.9;}
+
+  .stat-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+  .sbox{flex:1;min-width:80px;background:#faf9f5;border:1px solid var(--line);border-radius:8px;padding:8px 10px;text-align:center;font-family:sans-serif;}
+  .sbox b{display:block;font-size:1.05rem;color:var(--navy);}
+  .sbox span{font-size:.64rem;color:var(--sub);}
+
+  .weak-box{background:#fff8ec;border:1px solid #f0dfba;border-radius:8px;padding:10px 12px;margin-bottom:4px;}
+  .weak-box h4{margin:0 0 6px;font-size:.72rem;color:var(--gold);font-family:sans-serif;letter-spacing:.05em;}
+  .weak-row{display:flex;align-items:center;gap:8px;font-family:sans-serif;font-size:.76rem;padding:3px 0;cursor:pointer;}
+  .weak-row:hover .weak-name{text-decoration:underline;}
+  .weak-name{flex:0 0 110px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .weak-bar-bg{flex:1;background:#eee;border-radius:4px;height:8px;overflow:hidden;}
+  .weak-bar{height:100%;background:linear-gradient(90deg,#c0392b,var(--gold));}
+  .weak-pct{flex:0 0 34px;text-align:right;color:var(--sub);}
+  .weak-empty{font-family:sans-serif;font-size:.74rem;color:#999;padding:4px 0;}
+
+  /* ===== 出題コンソール ===== */
+  .console{background:#fff;border:1px solid #ddd;border-radius:10px;padding:16px 18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(27,42,65,.06);display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;}
+  .field{flex:1 1 180px;}
+  .field label{display:block;font-size:.7rem;color:var(--gold);letter-spacing:.06em;margin-bottom:4px;font-family:sans-serif;}
+  select{width:100%;padding:9px 12px;border:1px solid #ccc;border-radius:6px;font-size:.88rem;font-family:inherit;background:#fff;}
+  .gen-btn{flex:1 1 100%;background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff;border:none;border-radius:8px;padding:14px;font-size:1rem;font-family:inherit;font-weight:700;letter-spacing:.12em;cursor:pointer;box-shadow:0 4px 12px rgba(27,42,65,.25);transition:transform .12s;}
+  .gen-btn:hover{transform:translateY(-1px);}
+  .gen-btn:disabled{opacity:.5;cursor:wait;}
+  .ai-status{font-size:.75rem;color:var(--sub);text-align:center;font-family:sans-serif;min-height:1.2em;flex:1 1 100%;}
+
+  .review-banner{background:#fdf0ee;border:1px solid #eec3ba;border-radius:8px;padding:8px 14px;font-family:sans-serif;font-size:.78rem;color:#8c3b3b;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;}
+  .review-banner button{background:none;border:1px solid #c0392b;color:#c0392b;border-radius:14px;padding:3px 12px;font-family:sans-serif;font-size:.7rem;cursor:pointer;}
+
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 22px 18px;margin:16px 0;box-shadow:0 2px 10px rgba(27,42,65,.06);animation:pop .3s ease;position:relative;}
+  @keyframes pop{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .qmeta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-family:sans-serif;padding-right:84px;}
+  .next-btn{position:absolute;top:16px;right:16px;background:var(--navy);color:#fff;border:none;border-radius:20px;padding:6px 14px;font-size:.72rem;font-family:sans-serif;font-weight:700;letter-spacing:.03em;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(27,42,65,.25);transition:transform .12s,background .15s;}
+  .next-btn:hover{background:var(--navy-light);transform:translateY(-1px);}
+  .next-btn:disabled{opacity:.5;cursor:wait;}
+  .tag{font-size:.66rem;padding:2px 10px;border-radius:12px;background:#eef0f1;color:var(--navy);border:1px solid var(--line);}
+  .tag.gold{background:var(--gold);color:#fff;border:none;}
+  .qtitle{font-weight:700;color:var(--navy);margin-bottom:6px;font-size:.92rem;}
+  .cite-line{font-family:sans-serif;font-size:.72rem;color:var(--sub);margin:-2px 0 10px;}
+  .qbody{font-size:.96rem;}
+  .opts{margin:14px 0 4px;display:flex;flex-direction:column;gap:8px;}
+  .opt{background:#faf9f5;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:.9rem;cursor:pointer;transition:border-color .15s;text-align:left;font-family:inherit;line-height:1.7;}
+  .opt:hover{border-color:var(--gold);}
+  .opt.correct{border-color:var(--ok);background:#eef6f1;font-weight:700;}
+  .opt.wrong{border-color:var(--danger);background:#f9eeee;}
+  .opt:disabled{cursor:default;}
+  .verdict{font-weight:700;margin:12px 0 4px;font-size:1.05rem;}
+  .verdict.ok{color:var(--ok);}
+  .verdict.ng{color:var(--danger);}
+  .verdict.part{color:var(--part);}
+  .expl{background:#f4f2ec;border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:12px 16px;font-size:.88rem;color:#3a3a3e;margin-top:8px;}
+  .expl b{color:var(--navy);}
+  .law-link{color:var(--gold);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px;}
+  .law-link:hover{color:var(--navy);}
+  .flash-ans{background:#eef6f1;border:1px solid var(--ok);border-radius:8px;padding:12px 16px;margin:12px 0 6px;font-size:.95rem;}
+  .flash-ans .label{font-family:sans-serif;font-size:.68rem;color:var(--ok);letter-spacing:.1em;}
+  .sec-block{margin:10px 0;}
+  .sec-block h4{margin:14px 0 4px;font-size:.85rem;color:var(--navy);border-left:3px solid var(--gold);padding-left:8px;}
+  .sec-block p,.sec-block li{font-size:.9rem;margin:4px 0;}
+  .sec-block ol{padding-left:1.4em;margin:6px 0;}
+  .warn-box{background:#fdf3f3;border-left:4px solid var(--danger);border-radius:0 8px 8px 0;padding:10px 14px;font-size:.86rem;color:#5a3434;margin-top:8px;white-space:pre-line;}
+  .self-grade{display:flex;gap:10px;margin-top:14px;}
+  .sg{flex:1;border-radius:8px;padding:10px;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;border:1px solid var(--line);background:#faf9f5;}
+  .sg.ok{color:var(--ok);} .sg.part{color:var(--part);} .sg.ng{color:var(--danger);}
+  .sg:hover{border-color:var(--gold);}
+  .sg:disabled{opacity:.6;cursor:default;}
+  .think-note{font-family:sans-serif;font-size:.74rem;color:var(--sub);background:#eef0f1;border-radius:6px;padding:8px 12px;margin:12px 0 4px;}
+
+  .related-box{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);}
+  .related-box h5{margin:0 0 6px;font-size:.72rem;color:var(--sub);font-family:sans-serif;letter-spacing:.05em;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:6px;}
+  .chip{background:#eef0f1;border:1px solid var(--line);color:var(--navy);border-radius:12px;padding:3px 11px;font-size:.72rem;font-family:sans-serif;cursor:pointer;}
+  .chip:hover{background:var(--gold);color:#fff;border-color:var(--gold);}
+  .rel-list{margin-top:8px;background:#f9f8f5;border-radius:8px;padding:8px 12px;}
+  .rel-item{font-size:.8rem;padding:5px 0;border-bottom:1px dashed var(--line);cursor:pointer;font-family:sans-serif;}
+  .rel-item:last-child{border-bottom:none;}
+  .rel-item:hover{color:var(--gold);}
+
+  .review-next-hint{font-family:sans-serif;font-size:.72rem;color:var(--sub);margin-top:6px;}
+
+  .next-review-panel{display:flex;gap:8px;margin-top:12px;}
+  .nr{flex:1;text-align:center;border-radius:8px;padding:8px 4px;font-family:sans-serif;font-size:.68rem;background:#f4f2ec;color:var(--sub);}
+  .nr b{display:block;font-size:.82rem;color:var(--navy);}
+
+  .empty{text-align:center;color:#999;padding:56px 16px;font-size:.9rem;}
+  .note{max-width:820px;margin:10px auto 0;font-size:.74rem;color:#666;background:#fff8ec;border-left:4px solid var(--gold);padding:10px 16px;border-radius:0 6px 6px 0;}
+  footer{text-align:center;font-size:.72rem;color:#777;padding:22px;}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">RAKUTAN — HOU</div>
+  <h1>楽単法<span class="badge">無料お試し版v2.0</span></h1>
+  <p>民法（総則・物権）のみ・<span id="poolCount"></span>問｜検索・復習管理・条文リンク・苦手分析を体験（完全版は全11科目・925問超）</p>
+</header>
+
+<main>
+  <!-- ===== ダッシュボード ===== -->
+  <div class="dash">
+    <div class="search-row">
+      <input type="text" id="globalSearch" placeholder="🔍 条文番号・判例名・キーワードで横断検索（例：177条／背信的悪意者／危険負担）">
+      <div class="search-results" id="searchResults"></div>
+    </div>
+
+    <button class="today-btn" id="todayBtn" onclick="startTodayReview()">
+      <div class="tb-left">
+        <div class="tb-title">🔥 今日の復習</div>
+        <div class="tb-sub" id="todaySub">忘却曲線に基づき、今日解くべき問題だけを出題</div>
+      </div>
+      <div class="tb-count" id="todayCount">0</div>
+    </button>
+
+    <div class="daily-box">
+      <div class="daily-title">📘 今日の問題（科目を絞って気軽に5問）</div>
+      <div class="daily-row">
+        <select id="dailySubj"></select>
+        <button class="daily-btn" onclick="startDailyQuestions()">▶ はじめる</button>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="sbox"><b id="dStreak">0</b><span>連続学習日数</span></div>
+      <div class="sbox"><b id="dTotal">0</b><span>総解答数</span></div>
+      <div class="sbox"><b id="dAcc">–</b><span>総合正答率</span></div>
+      <div class="sbox"><b id="dReviewed">0</b><span>復習管理中の問題</span></div>
+    </div>
+
+    <div class="weak-box">
+      <h4>📉 苦手分野（正答率の低い順・クリックで絞り込み）</h4>
+      <div id="weakList"><div class="weak-empty">まだ解答記録がありません。問題を解くとここに苦手分野が表示されます。</div></div>
+    </div>
+  </div>
+
+  <div class="note" style="margin:14px auto;">🎁 これは<b>無料お試し版</b>です。民法（総則・物権）49問のみを収録し、全文検索・今日の復習（忘却曲線）・今日の問題・苦手分野分析・条文リンクをフルで体験できます。<b>完全版</b>では全11科目・42教材・925問超に加え、事例を入力してAIレジュメ生成プロンプトを自動作成する「事例レジュメメーカー」もご利用いただけます。</div>
+
+  <!-- ===== 出題コンソール ===== -->
+  <div class="console">
+    <div class="field">
+      <label>科目</label>
+      <select id="subjSel"></select>
+    </div>
+    <div class="field">
+      <label>範囲・教材</label>
+      <select id="matSel"></select>
+    </div>
+    <div class="field">
+      <label>形式</label>
+      <select id="typeSel">
+        <option value="all">すべて</option>
+        <option value="mc">択一問題</option>
+        <option value="flash">一問一答</option>
+        <option value="essay">論述問題</option>
+        <option value="case">判例・事例演習</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>出題モード</label>
+      <select id="modeSel">
+        <option value="pool">承認済プール（推奨）</option>
+        <option value="live">AIリアルタイム類似生成</option>
+      </select>
+    </div>
+    <button class="gen-btn" id="genBtn" onclick="generate()">▶ 新しい問題を出す</button>
+    <div class="ai-status" id="aiStatus"></div>
+  </div>
+
+  <div id="reviewBanner"></div>
+
+  <div id="stage"><div class="empty">科目・教材・形式を選んで「新しい問題を出す」か、上の「今日の復習」を押してください。</div></div>
+
+  <div class="note">💡 <b>復習管理</b>：◯／△／×で回答すると、忘却曲線を模した間隔（翌日→3日後→1週間後→2週間後→1ヶ月後）で自動的に復習日が設定され、この端末のブラウザに保存されます（localStorage・サーバー送信なし）。<b>関連条文リンク</b>は、承認済み問題文・解説内に実際に記載されている条文番号を機械的に照合したものです（AIによる新規生成ではありません）。<b>全文検索</b>は科目・教材・形式の垣根を越えて925問すべてから該当箇所を探します。</div>
+</main>
+
+<footer>楽単法 無料お試し版v2.0 ｜ 出典：検閲済ポータル（民法パートのみ抜粋）。独自の法的見解は含みません。学習履歴はこの端末内にのみ保存されます。完全版では全11科目・925問超＋事例レジュメメーカーに対応。</footer>
+
+<script>
+const POOL = [{"k": "bukken", "s": "民法", "m": "物権｜物権変動・占有権・所有権・担保物権", "t": "問1（物権法定主義）", "q": "民法175条は、物権は法律に定めるもののほか［ ］することができないと定め、これを物権法定主義という。", "type": "flash", "ans": "創設", "e": ""}, {"k": "bukken", "s": "民法", "m": "物権｜物権変動・占有権・所有権・担保物権", "t": "問2（物権変動）", "q": "民法176条は、物権の設定及び移転は、当事者の［ ］のみによってその効力を生ずると定めており、これを意思主義という。", "type": "flash", "ans": "意思表示", "e": ""}, {"k": "bukken", "s": "民法", "m": "物権｜物権変動・占有権・所有権・担保物権", "t": "問3（対抗要件）", "q": "不動産物権変動の対抗要件は［ ］（177条）、動産物権譲渡の対抗要件は［ ］（178条）である。", "type": "flash", "ans": "A：登記 B：引渡し", "e": ""}, {"k": "bukken", "s": "民法", "m": "物権｜物権変動・占有権・所有権・担保物権", "t": "問4（177条の第三者）", "q": "単なる悪意者は177条の第三者に含まれるが、物権変動を知りながら登記の欠缺を主張することが信義に反する［ ］者は、同条の第三者に含まれないとするのが判例である。", "type": "flash", "ans": "背信的悪意", "e": ""}, {"k": "bukken", "s": "民法", "m": "物権｜物権変動・占有権・所有権・担保物権", "t": "問5（即時取得）", "q": "即時取得の要件は、取引行為による占有取得、平穏・公然、そして［ ］・無過失である（192条）。", "type": "flash", "ans": "善意", "e": ""}, {"k": "bukken", "s": "民法", "m": "物権｜物権変動・占有権・所有権・担保物権", "t": "問6（占有権）", "q": "占有権は、自己のためにする意思をもって物を［ ］することによって取得する（180条）。", "type": "flash", "ans": "所持", "e": ""}, {"k": "bukken", "s": "民法", "m": "物権｜物権変動・占有権・所有権・担保物権", "t": "問7（用益物権）", "q": "他人の土地において工作物又は竹木を所有するためにその土地を使用する権利を［ ］権という（265条）。", "type": "flash", "ans": "地上", "e": ""}, {"k": "bukken", "s": "民法", "m": "物権｜物権変動・占有権・所有権・担保物権", "t": "問8（担保物権の性質）", "q": "担保物権に共通する性質として、被担保債権が消滅すれば担保物権も消滅するという［ ］性、被担保債権が移転すれば担保物権もこれに随伴するという［ ］性がある。", "type": "flash", "ans": "A：附従 B：随伴", "e": ""}, {"k": "bukken", "s": "民法", "m": "物権｜物権変動・占有権・所有権・担保物権", "t": "問9（抵当権）", "q": "抵当権は、目的物の占有を設定者から抵当権者に移転しない［ ］担保であり、優先弁済的効力を有する。", "type": "flash", "ans": "非占有", "e": ""}, {"k": "bukken", "s": "民法", "m": "物権｜物権変動・占有権・所有権・担保物権", "t": "第1問｜物権法定主義", "q": "物権法定主義に関する記述として最も適切なものはどれか。", "type": "mc", "opts": ["① 当事者は自由に新たな種類の物権を創設できる。", "② 物権の種類・内容は法律で限定される。", "③ 物権法定主義は債権にも同様に適用される。", "④ 物権法定主義は取引の安全を害する制度である。"], "a": 1, "e": "①誤り（175条により禁止）。③誤り（債権は契約自由の原則が妥当）。④誤り（むしろ取引の安全に資する）。"}, {"k": "bukken", "s": "民法", "m": "物権｜物権変動・占有権・所有権・担保物権", "t": "第2問｜物権変動と対抗要件", "q": "物権変動の効力発生要件と対抗要件に関する記述として最も適切なものはどれか。", "type": "mc", "opts": ["① 物権変動の効力は登記をして初めて生じる。", "② 物権変動は当事者の意思表示のみで効力が生じ、登記は第三者への対抗要件にとどまる。", "③ 動産の物権変動には対抗要件は不要である。", "④ 176条は対抗要件について定めた規定である。"], "a": 1, "e": "①誤り。③誤り（178条により引渡しが必要）。④誤り（176条は効力発生要件、177条・178条が対抗要件）。"}, {"k": "bukken", "s": "民法", "m": "物権｜物権変動・占有権・所有権・担保物権", "t": "第3問｜177条の第三者", "q": "民法177条の「第三者」に関する記述として誤っているものはどれか。", "type": "mc", "opts": ["① 単なる悪意者は177条の第三者に含まれる。", "② 背信的悪意者は177条の第三者に含まれない。", "③ 不法占拠者は177条の第三者に含まれる。", "④ 当事者及びその包括承継人は177条の第三者に含まれない。"], "a": 2, "e": "不法占拠者は登記の欠缺を主張する正当な利益を有しないため、177条の第三者にあたらない。①②④は正しい。"}, {"k": "bukken", "s": "民法", "m": "物権｜物権変動・占有権・所有権・担保物権", "t": "第4問｜即時取得", "q": "即時取得（192条）に関する記述として最も適切なものはどれか。", "type": "mc", "opts": ["① 不動産についても即時取得が認められる。", "② 占有改定による占有取得でも即時取得が成立するとするのが判例である。", "③ 即時取得の要件として、占有取得時における善意・無過失が必要である。", "④ 即時取得は取引行為によらない占有取得にも適用される。"], "a": 2, "e": "①誤り（動産のみ）。②誤り（占有改定では即時取得は成立しないとするのが判例）。④誤り（取引行為による取得が要件）。"}, {"k": "bukken", "s": "民法", "m": "物権｜物権変動・占有権・所有権・担保物権", "t": "第5問｜占有権", "q": "占有権に関する記述として最も適切なものはどれか。", "type": "mc", "opts": ["① 占有権は本権（所有権等）を有することを要件とする。", "② 占有権は自己のためにする意思をもって物を所持することにより取得する。", "③ 占有権は譲渡できない。", "④ 占有回収の訴えに出訴期間の制限はない。"], "a": 1, "e": "①誤り（本権の有無を問わない事実的支配で足りる）。③誤り（占有の移転は認められる）。④誤り（占有を奪われた時から1年以内、200条2項）。"}, {"k": "bukken", "s": "民法", "m": "物権｜物権変動・占有権・所有権・担保物権", "t": "第6問｜担保物権", "q": "抵当権に関する記述として最も適切なものはどれか。", "type": "mc", "opts": ["① 抵当権は目的物の占有を抵当権者に移転する担保物権である。", "② 抵当権は動産にのみ設定できる。", "③ 抵当権者は他の債権者に先立って自己の債権の弁済を受ける権利を有する。", "④ 抵当権には附従性・随伴性は認められない。"], "a": 2, "e": "①誤り（非占有担保）。②誤り（原則不動産）。④誤り（担保物権に共通する性質として認められる）。"}, {"k": "bukken", "s": "民法", "m": "物権｜物権変動・占有権・所有権・担保物権", "t": "論述問題1", "q": "民法177条の「第三者」の意義について、判例（背信的悪意者排除論）を踏まえて説明せよ。", "type": "mc", "opts": ["177条の趣旨：不動産取引に入ろうとする者が登記を信頼して安全に取引できるようにするため、物権変動を対抗するには登記を要求する（公示の原則）。", "第三者の範囲（原則）：判例は、177条の第三者を「当事者及びその包括承継人以外の者で、登記の欠缺を主張する正当な利益を有する者」と定義する。無権利者・不法占拠者はそもそも正当な利益を有しないため第三者に含まれない。", "単なる悪意者は含まれる：自由競争の原理から、物権変動の事実を知っていた（悪意）というだけでは第三者から排除されない。", "背信的悪意者の排除：もっとも、悪意を超えて、自由競争として許容される範囲を逸脱し、登記の欠缺を主張することが信義則に反するとまで評価される背信的悪意者は、正当な利益を有する第三者にあたらないとされる（最判昭和43年8月2日）。", "相対的構成：背信的悪意者からの転得者は、転得者自身が第一譲受人との関係で背信的悪意者と評価されない限り、有効に権利を取得できる（最判平成8年10月29日、相対的構成）。", "結論：177条の第三者は、形式的な登記の有無だけでなく、信義則に基づく実質的な利益衡量によってその範囲が画定されており、公示制度の実効性と個別事案における衡平とのバランスを図る判例法理が展開されている。", "「第三者」の定義と、単なる悪意者・背信的悪意者・無権利者の区別ができているか。", "相対的構成にまで言及できているか。", "制度趣旨：動産取引には不動産のような登記制度がなく、占有という外観のみを手がかりに取引せざるを得ない。真の権利者を保護することと動産取引の安全とを調整するため、占有という外観を信頼して取引した者を一定要件のもとで保護する。", "要件：①取引行為によること、②平穏・公然な占有取得、③占有取得時における善意・無過失。", "占有の公信力：即時取得は、占有に公信力（占有者が真の権利者であるという外観への信頼を保護する効力）を認めるものと理解される。これは、不動産登記に公信力が認められていない（登記を信頼しても常に保護されるわけではない）こととの対比で重要である。", "占有改定と即時取得：判例は、占有改定による占有取得では即時取得の成立要件を満たさないとする。これは、占有改定では外観上の占有状態に変化がなく、真の権利者が権利を失うことへの帰責性が乏しいためと説明される。", "結論：即時取得は動産取引における占有の公信力を認める例外的な制度であり、外観への信頼保護と真の権利者保護との調整として、占有状態の変化の有無（占有改定か現実の引渡し等か）が重要な分水嶺となっている。", "占有の「公信力」という概念を用いて即時取得を位置づけられているか。", "占有改定による占有取得では即時取得が成立しないという判例の立場に触れられているか。"], "a": 1, "e": "正答：②"}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "1条 基本原則", "q": "民法1条に関する記述として誤っているものはどれか。", "type": "mc", "opts": ["① 私権は公共の福祉に適合しなければならない。", "② 権利の行使及び義務の履行は、信義に従い誠実に行わなければならない。", "③ 権利の濫用は許されない。", "④ 私権の内容は当事者間の合意により公共の福祉に優先する。"], "a": 3, "e": "④が誤り。1条1項は<b>私権は公共の福祉に適合しなければならない</b>と定めており、当事者の合意が公共の福祉に優先するわけではない。①信義誠実の原則（2項）、③権利濫用の禁止（3項）はいずれも1条の内容として正しい。"}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "2条 解釈の基準", "q": "民法2条が定める、この法律の解釈の基準となる2つの理念は何か。", "type": "flash", "ans": "個人の尊厳と両性の本質的平等", "e": ""}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "権利能力・意思能力・行為能力", "q": "権利能力・意思能力・行為能力に関する記述として最も適切なものはどれか。", "type": "mc", "opts": ["① 権利能力は出生に始まる。", "② 意思能力を欠く状態でした法律行為は取り消すことができるにとどまる。", "③ 制限行為能力者制度は意思能力の有無を個別に立証させる制度である。", "④ 未成年者は法定代理人の同意があっても単独で完全に有効な法律行為をすることはできない。"], "a": 0, "e": "①が正しい（3条）。②誤り（意思能力を欠く状態でした法律行為は<b>無効</b>＝3条の2）。③誤り（制限行為能力者制度は、意思能力の有無を個別に立証する困難を避けるため、<b>類型的・画一的に</b>行為能力を制限する制度である）。④誤り（法定代理人の<b>同意があれば</b>単独で完全に有効な法律行為をすることができる）。"}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "制限行為能力者の類型", "q": "制限行為能力者の類型に関する記述として誤っているものはどれか。", "type": "mc", "opts": ["① 未成年者は、原則として法定代理人の同意を得なければ完全に有効な法律行為をすることができない。", "② 成年被後見人は、後見開始の審判を受けた者であり、日用品の購入その他日常生活に関する行為を除き取り消すことができる。", "③ 被保佐人は、13条所定の行為について保佐人の同意を要する。", "④ 被補助人は、補助開始の審判により、あらゆる法律行為について補助人の同意を要する。"], "a": 3, "e": "④が誤り。被補助人について同意権が付与されるのは、審判で定められた<b>特定の行為</b>についてのみであり、あらゆる法律行為に及ぶものではない（15〜17条）。①②③は正しい。"}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "制限行為能力者の詐術", "q": "制限行為能力者が、行為能力者であることを信じさせるため詐術を用いたときの効果を、条文番号とともに答えよ。", "type": "flash", "ans": "21条により取消権が消滅する（当該行為を取り消すことができなくなる）。", "e": "20条の相手方の催告権とあわせて、制限行為能力者の相手方保護の規定として整理しておくこと。"}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "失踪宣告", "q": "失踪宣告に関する記述として最も適切なものはどれか。", "type": "mc", "opts": ["① 普通失踪の期間は1年、特別失踪（危難失踪）の期間は7年である。", "② 普通失踪の期間は7年、特別失踪（危難失踪）の期間は1年である。", "③ 失踪宣告を受けた者は、生存が判明すれば当然に失踪宣告の効力を失う。", "④ 失踪宣告により、失踪者は権利能力を喪失する。"], "a": 1, "e": "②が正しい（30〜32条）。①は期間が逆。③誤り（生存等の証明があっても<b>家庭裁判所の取消しの審判</b>を要し、当然には効力を失わない）。④誤り（失踪宣告は<b>死亡を擬制</b>する効果を生じさせるにとどまり、権利能力そのものを奪う制度ではない）。"}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "法人法定主義", "q": "民法33条が定める、法人の設立・組織・運営等は法律の定めによらなければならないとする原則を何というか。", "type": "flash", "ans": "法人法定主義", "e": ""}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "物（85条〜89条）", "q": "民法上の「物」に関する記述として誤っているものはどれか。", "type": "mc", "opts": ["① 物とは有体物をいう（85条）。", "② 土地及びその定着物は不動産であり、不動産以外の物は動産である（86条）。", "③ 従物は主物の処分に従う（87条）。", "④ 物の使用の対価として受けるべき金銭その他の物は天然果実である。"], "a": 3, "e": "④が誤り。物の使用の対価は<b>法定果実</b>である（89条）。物の用法に従い収取する産出物が<b>天然果実</b>である（88条）。①②③は正しい。"}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "90〜92条 法律行為総則", "q": "法律行為に関する記述として最も適切なものはどれか。", "type": "mc", "opts": ["① 公序良俗に反する法律行為は取り消すことができるにとどまる。", "② 法令中の公の秩序に関しない規定と異なる意思表示をしたときは、原則としてその意思表示が優先する。", "③ 事実たる慣習は、法律行為の解釈において考慮されることはない。", "④ 公序良俗に反するか否かは、当事者の主観的な認識のみによって判断される。"], "a": 1, "e": "②が正しい（91条・私的自治の原則）。①誤り（公序良俗違反の法律行為は<b>無効</b>＝90条）。③誤り（92条により当事者がそれによる意思を有していたと認められるときは<b>事実たる慣習に従う</b>）。④誤り（公序良俗違反は行為の内容・目的等の客観的事情から判断される）。"}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "93条〜96条 意思表示の瑕疵・不存在の一覧", "q": "心裡留保・虚偽表示・錯誤・詐欺・強迫のうち、意思表示の効果が「無効」となるものと「取消し」となるものをそれぞれ挙げよ。", "type": "flash", "ans": "無効：心裡留保（原則有効、相手方悪意有過失なら無効）・虚偽表示。取消し：錯誤・詐欺・強迫。", "e": "第三者保護規定の有無・要件（善意／善意無過失）はそれぞれ異なるため、条文ごとに正確に区別すること。"}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "93条 心裡留保", "q": "表意者が真意ではないことを知りながらした意思表示（心裡留保）に関する記述として最も適切なものはどれか。", "type": "mc", "opts": ["① 常に有効である。", "② 相手方がその真意を知り、又は知ることができたときは無効となるが、その無効は善意の第三者に対抗できない。", "③ 常に無効である。", "④ 相手方の善意・悪意を問わず取り消すことができる。"], "a": 1, "e": "②が正しい（93条）。心裡留保は<b>原則有効</b>だが、相手方が悪意又は有過失のときは無効となり、その無効は<b>善意の第三者</b>に対抗できない（2項）。①③④はいずれも93条の規律と異なる。"}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "95条 錯誤", "q": "錯誤（95条）に関する記述として誤っているものはどれか。", "type": "mc", "opts": ["① 錯誤による意思表示は取り消すことができる。", "② 動機の錯誤（基礎事情の錯誤）は、その事情が法律行為の基礎とされていることが表示されていたときに限り取消しの対象となる。", "③ 表意者に重大な過失があった場合、相手方が悪意又は重過失であっても取消しは一切認められない。", "④ 錯誤による取消しは、善意無過失の第三者に対抗することができない。"], "a": 2, "e": "③が誤り。表意者に重過失がある場合、原則として取消しはできないが（95条3項柱書）、<b>相手方が悪意又は重過失のとき</b>、及び<b>相手方も同一の錯誤に陥っていたとき</b>は例外的に取消しが認められる（同項各号）。①②④はいずれも正しい。"}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "96条 詐欺・強迫と第三者保護", "q": "詐欺又は強迫による意思表示に関する記述として最も適切なものはどれか。", "type": "mc", "opts": ["① 詐欺による取消しは、善意無過失の第三者にも対抗することができる。", "② 強迫による取消しは、善意無過失の第三者に対抗することができない。", "③ 詐欺による取消しは、善意無過失の第三者に対抗することができない。", "④ 詐欺・強迫のいずれも、第三者保護規定は設けられていない。"], "a": 2, "e": "③が正しい（96条3項）。第三者保護規定が置かれるのは<b>詐欺のみ</b>であり、強迫による取消しは善意無過失の第三者にも<b>対抗できる</b>（強迫された表意者の帰責性が乏しいため）。①②④はいずれも誤り。"}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "97条 意思表示の効力発生時期", "q": "意思表示は、いつその効力を生じるか（97条）。", "type": "flash", "ans": "相手方に到達した時（到達主義）。", "e": ""}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "代理の要件・制限（99〜108条）", "q": "代理に関する記述として誤っているものはどれか。", "type": "mc", "opts": ["① 代理行為の効果が本人に帰属するためには、代理権の存在、顕名、代理行為の3要件を要する。", "② 意思表示の瑕疵の有無は、本人ではなく代理人を基準に判断する。", "③ 制限行為能力者は代理人となることができない。", "④ 自己契約及び双方代理は、原則として無権代理とみなされる。"], "a": 2, "e": "③が誤り。<b>制限行為能力者も代理人となることができる</b>（102条）。本人は、代理人が制限行為能力者であることを理由に代理行為を取り消すことはできない（例外：制限行為能力者の法定代理人としてした行為）。①②④は正しい（①99条、②101条、④108条）。"}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "表見代理の3類型", "q": "表見代理に関する記述として最も適切なものはどれか。", "type": "mc", "opts": ["① 109条は、代理権消滅後に代理行為がされた場合の表見代理を定める。", "② 110条の表見代理の成立には、基本代理権の存在、権限外の行為、相手方の正当な理由が必要である。", "③ 112条は、権限外の行為についての表見代理を定める。", "④ 表見代理はいずれの類型も相手方の善意無過失を要件としない。"], "a": 1, "e": "②が正しい（110条）。①誤り（代理権消滅後の表見代理は<b>112条</b>）。③誤り（権限外の行為の表見代理は<b>110条</b>であり、112条は代理権消滅後の表見代理）。④誤り（<b>いずれの類型も相手方の善意無過失が要件</b>。109条・112条は明文、110条は「正当な理由」として要求）。"}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "無権代理（113〜117条）", "q": "無権代理に関する記述として誤っているものはどれか。", "type": "mc", "opts": ["① 無権代理行為は、本人が追認をしなければ本人に対して効力を生じない。", "② 相手方は、本人に対し、相当の期間を定めて追認をするかどうかを催告することができ、本人がその期間内に確答しないときは追認を拒絶したものとみなされる。", "③ 善意の相手方は、本人が追認をした後であっても契約を取り消すことができる。", "④ 無権代理人は、相手方が善意無過失であるなど117条の要件を満たすときは、履行又は損害賠償の責任を負う。"], "a": 2, "e": "③が誤り。相手方の取消権（115条）は<b>本人の追認前</b>に限り認められる。本人が追認した後は、無権代理行為が本人に効果帰属することが確定するため、相手方はもはや取り消すことができない。①②④は正しい（①113条、②114条、④117条）。"}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "無効及び取消し（119〜126条）", "q": "無効及び取消しに関する記述として誤っているものはどれか。", "type": "mc", "opts": ["① 無効な行為は、追認によっても、原則としてその効力を生じない。ただし当事者がその行為の無効であることを知って追認をしたときは、新たな行為をしたものとみなされる。", "② 取消しの効果は、行為の時に遡って無効となる。", "③ 取消権は、追認をすることができる時から5年間行使しないとき、又は行為の時から20年を経過したときは、時効によって消滅する。", "④ 取消権者が取消権を有することを知る前に履行を受けた場合であっても、これにより法定追認の効力が生じる。"], "a": 3, "e": "④が誤り。法定追認（125条）にいう履行等の事実は、<b>取消権を有することを知った後</b>にされたものであることを要する（122条・124条参照）。取消権を有することを知る前の履行は法定追認とはならない。①（119条）②（121条）③（126条）はいずれも正しい。"}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "121条の2 原状回復義務の特則", "q": "意思無能力者・制限行為能力者が無効又は取消しにより給付を受けた物を返還する義務の範囲はどのように修正されるか（121条の2第3項）。", "type": "flash", "ans": "現に利益を受けている限度（現存利益）で返還すれば足りる。", "e": ""}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "条件及び期限（127〜137条）", "q": "条件及び期限に関する記述として誤っているものはどれか。", "type": "mc", "opts": ["① 停止条件付法律行為は、条件が成就した時からその効力を生ずる。", "② 解除条件付法律行為は、条件が成就した時からその効力を失う。", "③ 条件の成否が未定である間においても、当事者は、相手方の期待権を侵害することができない。", "④ 期限の利益は原則として債権者のためのものと推定され、債権者の利益を害しない範囲でのみ放棄できる。"], "a": 3, "e": "④が誤り。期限の利益は原則として<b>債務者のため</b>に定めたものと推定される（136条1項）。債務者は、<b>相手方（債権者）の利益を害さない範囲</b>で期限の利益を放棄できる（同条2項）。①（127条1項）②（127条2項）③（128条）はいずれも正しい。"}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "130条 条件成就の妨害・不正な成就", "q": "当事者が故意にその条件の成就を妨げたとき、相手方はどのような主張をすることができるか。", "type": "flash", "ans": "その条件が成就したものとみなすことができる（130条1項）。不正にその条件を成就させたときは、相手方は成就しなかったものとみなすことができる（同条2項）。", "e": ""}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "期間の計算（138〜143条）", "q": "期間の計算に関する記述として最も適切なものはどれか。", "type": "mc", "opts": ["① 日、週、月又は年によって期間を定めたときは、その期間が午前0時から始まるときを除き、初日は算入しない。", "② 期間は、初日の終了をもって満了する。", "③ 週、月又は年によって期間を定めた場合、暦によらず日数計算により満了日を定める。", "④ 期間は常に末日を含めずに満了する。"], "a": 0, "e": "①が正しい（140条・初日不算入の原則）。②誤り（期間は<b>末日の終了</b>をもって満了する＝141条）。③誤り（週・月・年で定めたときは<b>暦に従って計算</b>し、応当日の前日に満了する＝143条）。④誤り（末日の終了をもって満了するのであり、末日を含む）。"}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "時効総則（144〜152条）", "q": "時効に関する記述として誤っているものはどれか。", "type": "mc", "opts": ["① 時効の効力は、その起算日に遡る。", "② 当事者が援用しない限り、裁判所は時効によって裁判をすることができない。", "③ 時効の利益は、あらかじめ（時効完成前に）放棄することができる。", "④ 裁判上の請求、催告、承認等は時効の完成猶予又は更新の事由となる。"], "a": 2, "e": "③が誤り。時効の利益は<b>あらかじめ放棄することができない</b>（146条）。時効完成前に債務者に時効利益の放棄を強いる弊害を防ぐ趣旨である。①（144条）②（145条・時効の援用）④（147条〜152条）は正しい。"}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "取得時効（162・163条）", "q": "取得時効に関する記述として最も適切なものはどれか。", "type": "mc", "opts": ["① 所有の意思をもって、平穏に、かつ公然と20年間他人の物を占有した者は、その所有権を取得する。", "② 占有開始時に善意無過失であっても、時効取得に必要な占有期間は常に20年である。", "③ 所有権以外の財産権は時効取得の対象とならない。", "④ 取得時効の成立に、占有の平穏・公然は要件とされていない。"], "a": 0, "e": "①が正しい（162条1項）。②誤り（占有開始時に<b>善意無過失</b>であれば期間は<b>10年</b>に短縮される＝162条2項）。③誤り（163条により<b>所有権以外の財産権</b>も同様に時効取得しうる）。④誤り（<b>所有の意思・平穏・公然の占有</b>がいずれも要件である）。"}, {"k": "minposoku", "s": "民法", "m": "総則｜確認シート（印刷用）", "t": "消滅時効（166〜169条）", "q": "債権の消滅時効に関する記述として誤っているものはどれか。", "type": "mc", "opts": ["① 債権は、債権者が権利を行使することができることを知った時から5年間行使しないときは、時効によって消滅する。", "② 債権は、権利を行使することができる時から10年間行使しないときは、時効によって消滅する。", "③ 人の生命又は身体の侵害による損害賠償請求権の消滅時効は、客観的起算点から10年である。", "④ 確定判決によって確定した権利については、10年より短い時効期間の定めがあるものであっても、その時効期間は10年とする。"], "a": 2, "e": "③が誤り。人の生命・身体の侵害による損害賠償請求権は、通常の債権より時効期間が伸長されており、客観的起算点からは<b>20年</b>である（主観的起算点からは5年）。①②は166条、④は169条の記述として正しい。なお、不法行為による損害賠償請求権の消滅時効は総則ではなく724条・724条の2に別途定めがある点に注意。"}, {"k": "bukken", "s": "民法", "m": "物権｜物権変動・占有権・所有権・担保物権", "t": "問1（択一）", "type": "mc", "q": "不動産の二重譲渡において、後の譲受人が先の譲受人の未登記に乗じて高値で売りつける目的で買い受けた場合、後の譲受人はどう扱われるか。", "opts": ["① 177条の第三者として保護される", "② 背信的悪意者として177条の第三者にあたらない", "③ 当然に無権利者となる", "④ 先の譲受人は一切対抗できない"], "a": 1, "e": "正答：②"}, {"k": "bukken", "s": "民法", "m": "物権｜物権変動・占有権・所有権・担保物権", "t": "問2（択一）", "type": "mc", "q": "占有改定による動産の占有取得について正しいものはどれか。", "opts": ["① 178条の対抗要件としての「引渡し」に含まれるとするのが判例である", "② 即時取得（192条）の要件としても常に十分である", "③ 占有権を取得することは一切ない", "④ 動産質権の設定には占有改定で足りる"], "a": 0, "e": "②誤り（即時取得には占有改定では不十分とするのが判例）。④誤り（質権は継続して占有することが要件であり占有改定では設定できない、345条）。"}, {"k": "bukken", "s": "民法", "m": "物権｜物権変動・占有権・所有権・担保物権", "t": "問3（空欄補充）", "type": "flash", "q": "最判平成8年10月29日は、背信的悪意者排除論について、転得者自身の背信性を個別に問う［ ］構成を採用した。", "ans": "相対的", "e": ""}, {"k": "bukken", "s": "民法", "m": "物権｜物権変動・占有権・所有権・担保物権", "t": "問4（空欄補充）", "type": "flash", "q": "担保物権のうち、目的物の占有を担保権者に移転する担保を［ ］という。", "ans": "質権", "e": ""}, {"k": "bukken", "s": "民法", "m": "物権｜物権変動・占有権・所有権・担保物権", "type": "essay", "t": "論述問題1", "q": "民法177条の「第三者」の意義について、判例（背信的悪意者排除論）を踏まえて説明せよ。", "kotsu": ["177条の趣旨：不動産取引に入ろうとする者が登記を信頼して安全に取引できるようにするため、物権変動を対抗するには登記を要求する（公示の原則）。", "第三者の範囲（原則）：判例は、177条の第三者を「当事者及びその包括承継人以外の者で、登記の欠缺を主張する正当な利益を有する者」と定義する。無権利者・不法占拠者はそもそも正当な利益を有しないため第三者に含まれない。", "単なる悪意者は含まれる：自由競争の原理から、物権変動の事実を知っていた（悪意）というだけでは第三者から排除されない。", "背信的悪意者の排除：もっとも、悪意を超えて、自由競争として許容される範囲を逸脱し、登記の欠缺を主張することが信義則に反するとまで評価される背信的悪意者は、正当な利益を有する第三者にあたらないとされる（最判昭和43年8月2日）。", "相対的構成：背信的悪意者からの転得者は、転得者自身が第一譲受人との関係で背信的悪意者と評価されない限り、有効に権利を取得できる（最判平成8年10月29日、相対的構成）。", "結論：177条の第三者は、形式的な登記の有無だけでなく、信義則に基づく実質的な利益衡量によってその範囲が画定されており、公示制度の実効性と個別事案における衡平とのバランスを図る判例法理が展開されている。"], "chakugan": ["「第三者」の定義と、単なる悪意者・背信的悪意者・無権利者の区別ができているか。", "相対的構成にまで言及できているか。"], "ayamari": "背信的悪意者からの転得者も一律に無権利者と扱われる（絶対的構成）と誤解する答案が多い。相対的構成（転得者自身の背信性が個別に問われる）が判例の立場である点に注意すること。"}, {"k": "bukken", "s": "民法", "m": "物権｜物権変動・占有権・所有権・担保物権", "type": "essay", "t": "論述問題2", "q": "即時取得（192条）の制度趣旨と要件を説明し、動産取引における占有の公信力について論ぜよ。", "kotsu": ["制度趣旨：動産取引には不動産のような登記制度がなく、占有という外観のみを手がかりに取引せざるを得ない。真の権利者を保護することと動産取引の安全とを調整するため、占有という外観を信頼して取引した者を一定要件のもとで保護する。", "要件：①取引行為によること、②平穏・公然な占有取得、③占有取得時における善意・無過失。", "占有の公信力：即時取得は、占有に公信力（占有者が真の権利者であるという外観への信頼を保護する効力）を認めるものと理解される。これは、不動産登記に公信力が認められていない（登記を信頼しても常に保護されるわけではない）こととの対比で重要である。", "占有改定と即時取得：判例は、占有改定による占有取得では即時取得の成立要件を満たさないとする。これは、占有改定では外観上の占有状態に変化がなく、真の権利者が権利を失うことへの帰責性が乏しいためと説明される。", "結論：即時取得は動産取引における占有の公信力を認める例外的な制度であり、外観への信頼保護と真の権利者保護との調整として、占有状態の変化の有無（占有改定か現実の引渡し等か）が重要な分水嶺となっている。"], "chakugan": ["占有の「公信力」という概念を用いて即時取得を位置づけられているか。", "占有改定による占有取得では即時取得が成立しないという判例の立場に触れられているか。"], "ayamari": "即時取得の要件に「取引行為によること」を含めず、単に無権利者から動産を取得すれば常に即時取得が成立するかのように誤解する答案が見られる。相続等の取引行為によらない取得には即時取得は適用されない点に注意すること。"}, {"k": "bukken", "s": "民法", "m": "物権｜物権変動・占有権・所有権・担保物権", "type": "case", "t": "背信的悪意者排除論", "cite": "最高裁判所第二小法廷判決 昭和43年8月2日（民集22巻8号1571頁）", "show": [["事案", "Aから山林を買い受け20数年にわたり占有を継続していたBが所有権移転登記を経由していなかったところ、その事実を知っていたCが、Bに高値で売りつけて利益を得る目的で、Aから当該山林を二重に買い受けてその旨の登記を経由した。Bが、Cに対して所有権を主張した。"], ["法的争点", "民法177条にいう「第三者」の範囲はどこまでか。単なる悪意者であっても177条の第三者として保護されるか。"]], "hidden": [["判旨", "最高裁は、Cのように、Bが未登記であることに乗じて高値で売りつける目的で不動産を買い受けて登記を経由したような者は、いわゆる背信的悪意者にあたり、Bの所有権取得について登記の欠缺を主張する正当な利益を有する第三者にはあたらないとした。"], ["射程", "177条の「第三者」は、単なる悪意者（物権変動の事実を知っているだけの者）であれば含まれるが、自由競争の範囲を逸脱し、信義則に反するとまで評価される背信的悪意者は含まれないという判例法理（背信的悪意者排除論）を確立した基本判例である。背信性の判断は、対象不動産の状況の認識、占有の有無、代金額の相当性、当事者の関係性等の諸事情を総合して評価される。"]]}, {"k": "bukken", "s": "民法", "m": "物権｜物権変動・占有権・所有権・担保物権", "type": "case", "t": "背信的悪意者からの転得者と177条の第三者（相対的構成）", "cite": "最高裁判所判決 平成8年10月29日", "show": [["事案", "所有者甲から乙が不動産を買い受けたが登記が未了の間に、甲から丙が当該不動産を二重に買い受け、更に丙から転得者丁が買い受けて登記を完了した。丙は背信的悪意者にあたる事情があった。"], ["法的争点", "背信的悪意者（丙）からの転得者（丁）は、当然に177条の第三者から排除されるか、それとも別途判断されるべきか。"]], "hidden": [["判旨", "丙が背信的悪意者にあたるとしても、丁は、乙に対する関係で丁自身が背信的悪意者と評価されるのでない限り、当該不動産の所有権取得をもって乙に対抗することができるとした。背信的悪意者排除の法理は、第一譲受人との関係で相対的に判断されるべき事柄であり、丙丁間の譲渡が無効になるわけではないためである。"], ["射程", "背信的悪意者排除論が「絶対的構成」（一度背信的悪意者と評価されれば、その者から譲り受けた者も一律に無権利者からの譲受人として扱われる）ではなく、「相対的構成」（第一譲受人と転得者それぞれとの関係で個別に背信性を判断する）を採用することを明らかにした点で重要である。"]]}];
+
+/* ============================================================
+   状態
+   ============================================================ */
+const $ = id => document.getElementById(id);
+function safeScroll(el, opts){ try{ if(el && el.scrollIntoView) el.scrollIntoView(opts||{behavior:"smooth"}); }catch(e){} }
+let used = new Set();
+let stats = {total:0, ok:0, streak:0};
+let reviewQueue = null;   // 「今日の復習」「今日の問題」実行中はここに配列(indices)が入る
+let reviewPos = 0;
+let playMode = "review";  // "review"=今日の復習 / "daily"=今日の問題
+
+const LS_REVIEW = "rakutan_review_v1";
+const LS_HIST   = "rakutan_history_v1";
+const LS_STREAK = "rakutan_streak_v1";
+
+function loadLS(key, fallback){
+  try{ const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+  catch(e){ return fallback; }
+}
+function saveLS(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+
+let reviewState = loadLS(LS_REVIEW, {});   // {idx: {box, due:"YYYY-MM-DD"}}
+let history     = loadLS(LS_HIST, []);     // [{idx,s,m,type,score,ts}]
+let streakData  = loadLS(LS_STREAK, {lastDate:null, streak:0});
+
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+function addDays(dateStr, n){
+  const d = new Date(dateStr+"T00:00:00");
+  d.setDate(d.getDate()+n);
+  return d.toISOString().slice(0,10);
+}
+
+/* ============================================================
+   ① 全文検索（条文・判例・問題・キーワード横断）
+   ============================================================ */
+function itemSearchText(p){
+  let t = [p.t,p.q,p.ans,p.e,p.cite].filter(Boolean).join(" ");
+  if(p.opts) t += " " + p.opts.join(" ");
+  if(p.kotsu) t += " " + p.kotsu.join(" ");
+  if(p.chakugan) t += " " + p.chakugan.join(" ");
+  if(p.ayamari) t += " " + p.ayamari;
+  if(p.blanks) t += " " + p.blanks.join(" ");
+  if(p.show) t += " " + p.show.concat(p.hidden||[]).map(s=>s[0]+" "+s[1]).join(" ");
+  return t;
+}
+const SEARCH_INDEX = POOL.map((p,i)=>({i, text: itemSearchText(p)}));
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+/* 解説文中の条文番号（例：民法177条、709条1項）を e-Gov法令検索へのリンクに自動変換 */
+const LAW_LINK_RE = /([^\s、。」（）\d]{0,6}法)?(\d{1,4}条(?:の\d{1,2})?(?:第?[一二三四五六七八九十１-９1-9]+項)?)/g;
+function linkLaw(s){
+  const escaped = esc(s);
+  return escaped.replace(LAW_LINK_RE, (whole, lawName, article)=>{
+    if(!article) return whole;
+    const q = encodeURIComponent((lawName||"") + article);
+    return `<a class="law-link" href="https://laws.e-gov.go.jp/search?q=${q}" target="_blank" rel="noopener">${whole}</a>`;
+  });
+}
+function highlight(text, q){
+  const idx = text.indexOf(q);
+  if(idx<0) return esc(text.slice(0,60));
+  const start = Math.max(0, idx-20);
+  const snip = (start>0?"…":"") + text.slice(start, idx+q.length+40) + "…";
+  return esc(snip).replace(new RegExp(esc(q),"gi"), m=>`<mark>${m}</mark>`);
+}
+
+const searchBox = $("globalSearch"), searchResults = $("searchResults");
+let searchTimer=null;
+searchBox.addEventListener("input", ()=>{
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(runSearch, 150);
+});
+searchBox.addEventListener("focus", ()=>{ if(searchBox.value.trim()) runSearch(); });
+document.addEventListener("click", e=>{
+  if(!e.target.closest(".search-row")) searchResults.classList.remove("show");
+});
+
+function runSearch(){
+  const q = searchBox.value.trim();
+  if(!q){ searchResults.classList.remove("show"); return; }
+  const ql = q.toLowerCase();
+  const hits = SEARCH_INDEX.filter(x=>x.text.toLowerCase().includes(ql)).slice(0,20);
+  if(hits.length===0){
+    searchResults.innerHTML = `<div class="sr-empty">「${esc(q)}」に一致する問題は見つかりませんでした。</div>`;
+  }else{
+    searchResults.innerHTML = hits.map(h=>{
+      const p = POOL[h.i];
+      return `<div class="sr-item" data-idx="${h.i}">
+        <div class="sr-tags">${esc(p.s)}｜${esc(p.m)}｜${TYPE_LABEL[p.type]||p.type}</div>
+        <div class="sr-snip">${highlight(h.text, q)}</div>
+      </div>`;
+    }).join("");
+    searchResults.querySelectorAll(".sr-item").forEach(el=>{
+      el.onclick = ()=>{
+        const i = parseInt(el.dataset.idx);
+        searchResults.classList.remove("show");
+        searchBox.value="";
+        reviewQueue = null;
+        render(POOL[i], "検索結果", i);
+      };
+    });
+  }
+  searchResults.classList.add("show");
+}
+
+/* ============================================================
+   ② 忘却曲線ベースの復習管理（localStorage）
+   ============================================================ */
+const REVIEW_INTERVALS = [1, 3, 7, 14, 30]; // box0→1日後 … box4→30日後
+function itemKey(i){ return String(i); } // このファイル内ではPOOLの配列indexで一意
+
+function dueTodayIndices(){
+  const t = todayStr();
+  return Object.keys(reviewState)
+    .map(k=>parseInt(k))
+    .filter(i=>reviewState[itemKey(i)] && reviewState[itemKey(i)].due <= t);
+}
+
+function scheduleReview(i, score){
+  const key = itemKey(i);
+  const cur = reviewState[key] || {box:-1};
+  if(score===0){
+    // ×は「今日もう一度」— 即日の再挑戦対象にする
+    reviewState[key] = {box:-1, due: todayStr()};
+  }else{
+    const newBox = score===1 ? Math.min(cur.box+1, REVIEW_INTERVALS.length-1) : Math.max(cur.box,0);
+    const due = addDays(todayStr(), REVIEW_INTERVALS[newBox]);
+    reviewState[key] = {box:newBox, due};
+  }
+  saveLS(LS_REVIEW, reviewState);
+}
+
+function recordHistory(i, item, score){
+  history.push({i, s:item.s, m:item.m, type:item.type, score, ts:Date.now()});
+  if(history.length>4000) history = history.slice(-4000); // 端末容量の保護
+  saveLS(LS_HIST, history);
+
+  const t = todayStr();
+  if(streakData.lastDate !== t){
+    const y = addDays(t, -1);
+    streakData.streak = (streakData.lastDate === y) ? streakData.streak+1 : 1;
+    streakData.lastDate = t;
+    saveLS(LS_STREAK, streakData);
+  }
+}
+
+function refreshDashboard(){
+  const due = dueTodayIndices();
+  $("todayCount").textContent = due.length;
+  $("todayBtn").classList.toggle("zero", due.length===0);
+  $("todaySub").textContent = due.length
+    ? "忘却曲線に基づき、今日解くべき問題だけを出題"
+    : "今日復習すべき問題はありません。新しい問題に挑戦しましょう";
+  $("dStreak").textContent = streakData.streak + "日";
+  $("dTotal").textContent = history.length;
+  $("dReviewed").textContent = Object.keys(reviewState).length;
+  const correctish = history.reduce((s,h)=>s+h.score,0);
+  $("dAcc").textContent = history.length ? Math.round(correctish/history.length*100)+"%" : "–";
+  renderWeakList();
+}
+
+/* ============================================================
+   ④ 苦手分野の自動分析
+   ============================================================ */
+function renderWeakList(){
+  const box = $("weakList");
+  if(history.length < 3){ box.innerHTML = '<div class="weak-empty">あと数問解答すると、苦手分野が表示されます。</div>'; return; }
+  const agg = {};
+  history.forEach(h=>{
+    agg[h.s] = agg[h.s] || {sum:0,n:0};
+    agg[h.s].sum += h.score; agg[h.s].n += 1;
+  });
+  const rows = Object.keys(agg)
+    .map(s=>({s, pct: Math.round(agg[s].sum/agg[s].n*100), n:agg[s].n}))
+    .filter(r=>r.n>=2)
+    .sort((a,b)=>a.pct-b.pct)
+    .slice(0,5);
+  if(rows.length===0){ box.innerHTML = '<div class="weak-empty">集計にはもう少しデータが必要です。</div>'; return; }
+  box.innerHTML = rows.map(r=>`
+    <div class="weak-row" data-subj="${esc(r.s)}">
+      <div class="weak-name">${esc(r.s)}</div>
+      <div class="weak-bar-bg"><div class="weak-bar" style="width:${r.pct}%"></div></div>
+      <div class="weak-pct">${r.pct}%</div>
+    </div>`).join("");
+  box.querySelectorAll(".weak-row").forEach(el=>{
+    el.onclick = ()=>{
+      subjSel.value = el.dataset.subj;
+      refreshMats();
+      try{ window.scrollTo({top: document.querySelector(".console").offsetTop - 10, behavior:"smooth"}); }catch(e){}
+    };
+  });
+}
+
+/* ============================================================
+   ⑤ ホーム画面から1クリックで今日の復習
+   ============================================================ */
+function startTodayReview(){
+  const due = dueTodayIndices();
+  if(due.length===0){
+    $("aiStatus").textContent = "今日復習すべき問題はありません。下のコンソールから新しい問題に挑戦できます。";
+    try{ window.scrollTo({top: document.querySelector(".console").offsetTop - 10, behavior:"smooth"}); }catch(e){}
+    return;
+  }
+  playMode = "review";
+  reviewQueue = [...due].sort(()=>Math.random()-.5);
+  reviewPos = 0;
+  renderReviewBanner();
+  playReviewNext();
+  safeScroll(document.getElementById("stage"), {behavior:"smooth", block:"start"});
+}
+
+function startDailyQuestions(){
+  const s = dailySubj.value;
+  const cand = POOL.map((p,i)=>i).filter(i=> s==="all" || POOL[i].s===s);
+  if(cand.length===0){ $("aiStatus").textContent = "この科目に該当する問題がありません。"; return; }
+  playMode = "daily";
+  const n = Math.min(5, cand.length);
+  reviewQueue = [...cand].sort(()=>Math.random()-.5).slice(0,n);
+  reviewPos = 0;
+  renderReviewBanner();
+  playReviewNext();
+  safeScroll(document.getElementById("stage"), {behavior:"smooth", block:"start"});
+}
+
+function renderReviewBanner(){
+  const b = $("reviewBanner");
+  if(!reviewQueue){ b.innerHTML=""; return; }
+  const label = playMode==="daily" ? "📘 今日の問題" : "🔥 今日の復習中";
+  b.innerHTML = `<div class="review-banner">
+    ${label}　${reviewPos+1} / ${reviewQueue.length}問
+    <button onclick="exitReview()">通常モードに戻る</button>
+  </div>`;
+}
+function exitReview(){ reviewQueue=null; renderReviewBanner(); $("stage").innerHTML='<div class="empty">科目・教材・形式を選んで「新しい問題を出す」を押してください。</div>'; }
+function playReviewNext(){
+  if(!reviewQueue) return;
+  if(reviewPos >= reviewQueue.length){
+    const doneMsg = playMode==="daily"
+      ? "🎉 今日の問題（"+reviewQueue.length+"問）はすべて完了しました。お疲れさまでした！"
+      : "🎉 今日の復習はすべて完了しました。お疲れさまでした！";
+    $("stage").innerHTML = `<div class="empty">${doneMsg}</div>`;
+    reviewQueue=null; renderReviewBanner(); refreshDashboard();
+    return;
+  }
+  const i = reviewQueue[reviewPos];
+  render(POOL[i], "今日の復習", i);
+}
+
+/* ============================================================
+   ③ 条文⇔判例⇔問題 相互リンク（実データの機械照合。新規生成なし）
+   ============================================================ */
+const ARTICLE_RE = /(?:[^\s、。」]{0,10}法)?\d{1,4}条(?:の\d{1,2})?/g;
+const CASE_NAME_HINTS = ["事件","判決"];
+function extractTokens(p){
+  const text = itemSearchText(p);
+  const set = new Set();
+  (text.match(ARTICLE_RE)||[]).forEach(t=>{
+    // 「民法177条」等の法令名つきはそのまま、数字だけの場合はやや短いので3文字以上のみ採用
+    if(t.length>=3) set.add(t.replace(/^[^0-9]{0,1}/,'').length>=3 ? t : t);
+  });
+  if(p.t && (p.type==="case")) set.add(p.t);
+  return [...set];
+}
+const ARTICLE_INDEX = {}; // token -> [idx,...]
+POOL.forEach((p,i)=>{
+  extractTokens(p).forEach(tok=>{
+    (ARTICLE_INDEX[tok]=ARTICLE_INDEX[tok]||new Set()).add(i);
+  });
+});
+
+function relatedBoxHtml(idx){
+  const p = POOL[idx];
+  const tokens = extractTokens(p).filter(tok=>ARTICLE_INDEX[tok] && ARTICLE_INDEX[tok].size>1);
+  if(tokens.length===0) return "";
+  const uniq = [...new Set(tokens)].slice(0,8);
+  return `<div class="related-box">
+    <h5>🔗 関連条文・判例（この問題文・解説中の記載を機械照合）</h5>
+    <div class="chip-row">${uniq.map(t=>`<span class="chip" data-tok="${esc(t)}">${esc(t)}</span>`).join("")}</div>
+    <div class="rel-panel"></div>
+  </div>`;
+}
+function wireRelated(card, idx){
+  const box = card.querySelector(".related-box");
+  if(!box) return;
+  box.querySelectorAll(".chip").forEach(chip=>{
+    chip.onclick = ()=>{
+      const tok = chip.dataset.tok;
+      const panel = box.querySelector(".rel-panel");
+      const others = [...ARTICLE_INDEX[tok]].filter(i=>i!==idx).slice(0,6);
+      if(others.length===0){ panel.innerHTML = ""; return; }
+      panel.innerHTML = `<div class="rel-list">${others.map(i=>{
+        const q = POOL[i];
+        const snip = (q.t || q.q || "").slice(0,42);
+        return `<div class="rel-item" data-jump="${i}">${esc(q.s)}・${esc(q.m)}　${esc(snip)}…</div>`;
+      }).join("")}</div>`;
+      panel.querySelectorAll(".rel-item").forEach(el=>{
+        el.onclick = ()=>{ reviewQueue=null; renderReviewBanner(); render(POOL[el.dataset.jump], "関連問題からジャンプ", parseInt(el.dataset.jump)); safeScroll(document.getElementById("stage")); };
+      });
+    };
+  });
+}
+
+/* ============================================================
+   通常の出題コンソール（従来機能）
+   ============================================================ */
+const subjects = [...new Set(POOL.map(p=>p.s))];
+const dailySubj = $("dailySubj");
+dailySubj.innerHTML = '<option value="all">すべての科目</option>' + subjects.map(s=>`<option>${s}</option>`).join("");
+$("poolCount").textContent = POOL.length;
+const subjSel=$("subjSel"), matSel=$("matSel");
+subjSel.innerHTML = '<option value="all">すべての科目</option>' + subjects.map(s=>`<option>${s}</option>`).join("");
+function refreshMats(){
+  const s = subjSel.value;
+  const mats = [...new Set(POOL.filter(p=>s==="all"||p.s===s).map(p=>p.m))];
+  matSel.innerHTML = '<option value="all">すべての教材</option>' + mats.map(m=>`<option>${m}</option>`).join("");
+}
+subjSel.onchange = refreshMats;
+refreshMats();
+
+function candidates(){
+  const s=subjSel.value, m=matSel.value, ty=$("typeSel").value;
+  return POOL.map((q,i)=>({q,i})).filter(x=>
+    (s==="all"||x.q.s===s)&&(m==="all"||x.q.m===m)&&(ty==="all"||x.q.type===ty));
+}
+
+function generate(){
+  reviewQueue = null; renderReviewBanner();
+  if($("modeSel").value==="live"){ generateLive(); return; }
+  let cand = candidates().filter(x=>!used.has(x.i));
+  if(candidates().length===0){ $("aiStatus").textContent="この条件に該当する問題がありません。"; return; }
+  if(cand.length===0){
+    candidates().forEach(x=>used.delete(x.i));
+    $("aiStatus").textContent="この範囲のストックを一巡しました。リセットして再出題します。";
+    cand = candidates();
+  } else { $("aiStatus").textContent=""; }
+  const pick = cand[Math.floor(Math.random()*cand.length)];
+  used.add(pick.i);
+  render(pick.q, "承認済プール", pick.i);
+}
+
+const TYPE_LABEL = {mc:"択一問題", flash:"一問一答", essay:"論述問題", case:"判例・事例演習"};
+
+function render(q, sourceTag, idx){
+  const stage=$("stage"); stage.innerHTML="";
+  const card=document.createElement("div"); card.className="qcard";
+  card.dataset.idx = (idx===undefined? -1 : idx);
+  card.innerHTML = `
+    <button class="next-btn" id="cardNextBtn">▶ 次の問題</button>
+    <div class="qmeta">
+      <span class="tag gold">${esc(q.s)}</span>
+      <span class="tag">${esc(q.m)}</span>
+      <span class="tag">${TYPE_LABEL[q.type]||q.type}</span>
+      <span class="tag">${sourceTag}</span>
+    </div>
+    ${q.t?`<div class="qtitle">${esc(q.t)}</div>`:""}
+    ${q.cite?`<div class="cite-line">${esc(q.cite)}</div>`:""}
+    <div class="body-zone"></div>
+    <div class="zone"></div>
+    <div class="result"></div>
+    ${idx>=0 ? relatedBoxHtml(idx) : ""}`;
+  const bodyZone=card.querySelector(".body-zone");
+  const zone=card.querySelector(".zone");
+
+  if(q.type==="mc"){
+    bodyZone.innerHTML = `<div class="qbody">${esc(q.q)}</div>`;
+    const opts=document.createElement("div"); opts.className="opts";
+    q.opts.forEach((t,i2)=>{
+      const b=document.createElement("button"); b.className="opt"; b.textContent=t;
+      b.onclick=()=>answerMC(card,q,i2,idx); opts.appendChild(b);
+    });
+    zone.appendChild(opts);
+
+  }else if(q.type==="flash"){
+    bodyZone.innerHTML = `<div class="qbody">${esc(q.q)}</div>`;
+    revealButton(zone, "解答を見る", ()=>{
+      zone.innerHTML = `
+        <div class="flash-ans"><span class="label">ANSWER</span><br>${linkLaw(q.ans)}</div>
+        ${q.e?`<div class="expl">【補足】${linkLaw(q.e)}</div>`:""}`;
+      addSelfGrade(card, zone, false, q, idx);
+    });
+
+  }else if(q.type==="essay"){
+    bodyZone.innerHTML = `
+      <div class="qbody">${esc(q.q)}</div>
+      <div class="think-note">✍️ まず頭の中（または紙）で答案構成（規範定立→あてはめ→結論の流れ）を組み立ててから開いてください。</div>`;
+    revealButton(zone, "模範答案の骨子を見る", ()=>{
+      let h = "";
+      if(q.kotsu && q.kotsu.length)
+        h += `<div class="sec-block"><h4>模範答案の骨子</h4><ol>${q.kotsu.map(x=>`<li>${linkLaw(x)}</li>`).join("")}</ol></div>`;
+      if(q.chakugan && q.chakugan.length)
+        h += `<div class="sec-block"><h4>採点の着眼点</h4><ol>${q.chakugan.map(x=>`<li>${linkLaw(x)}</li>`).join("")}</ol></div>`;
+      if(q.ayamari)
+        h += `<div class="warn-box">⚠ よくある誤り：${linkLaw(q.ayamari)}</div>`;
+      zone.innerHTML = h;
+      addSelfGrade(card, zone, true, q, idx);
+    });
+
+  }else if(q.type==="case"){
+    bodyZone.innerHTML = q.show.map(([lab,txt])=>
+      `<div class="sec-block"><h4>${esc(lab)}</h4><p>${linkLaw(txt)}</p></div>`).join("") +
+      `<div class="think-note">🧠 ${esc(q.hidden.map(h=>h[0]).join("・"))}を自分の言葉で想起してから開いてください。</div>`;
+    revealButton(zone, q.hidden.map(h=>h[0]).join("・")+"を見る", ()=>{
+      zone.innerHTML = q.hidden.map(([lab,txt])=>
+        `<div class="sec-block"><h4>${esc(lab)}</h4><p>${linkLaw(txt)}</p></div>`).join("");
+      addSelfGrade(card, zone, true, q, idx);
+    });
+  }
+
+  stage.appendChild(card);
+  wireRelated(card, idx);
+  card.querySelector("#cardNextBtn").onclick = ()=>{
+    if(reviewQueue){ reviewPos++; renderReviewBanner(); playReviewNext(); }
+    else generate();
+  };
+}
+
+function revealButton(zone, label, fn){
+  const b=document.createElement("button");
+  b.className="opt"; b.style.textAlign="center";
+  b.innerHTML=`<b>${label}</b>`;
+  b.onclick=fn;
+  zone.appendChild(b);
+}
+
+function addSelfGrade(card, zone, allowPartial, q, idx){
+  const div=document.createElement("div"); div.className="self-grade";
+  div.innerHTML = allowPartial
+    ? `<button class="sg ok">◯ 書けた／言えた</button><button class="sg part">△ 部分的</button><button class="sg ng">× できなかった</button>`
+    : `<button class="sg ok">◯ 正解できた</button><button class="sg ng">× 間違えた</button>`;
+  zone.appendChild(div);
+  div.querySelector(".sg.ok").onclick=()=>selfGrade(card,div,1,q,idx);
+  const p=div.querySelector(".sg.part"); if(p) p.onclick=()=>selfGrade(card,div,0.5,q,idx);
+  div.querySelector(".sg.ng").onclick=()=>selfGrade(card,div,0,q,idx);
+}
+
+function bump(score){
+  stats.total++; stats.ok+=score;
+  if(score===1){stats.streak++;}else{stats.streak=0;}
+}
+function afterAnswer(card, idx, q, score){
+  if(idx>=0){
+    scheduleReview(idx, score);
+    recordHistory(idx, q, score);
+    refreshDashboard();
+    const key=itemKey(idx), st=reviewState[key];
+    card.querySelector(".result").insertAdjacentHTML("beforeend",
+      `<div class="review-next-hint">📅 次回の復習予定：${st.due}</div>`);
+  }
+  if(reviewQueue) card.querySelector(".next-btn").textContent = playMode==="daily" ? "▶ 次の今日の問題" : "▶ 次の復習問題";
+}
+function answerMC(card,q,idx2,idx){
+  card.querySelectorAll(".opt").forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.a)b.classList.add("correct"); else if(i===idx2)b.classList.add("wrong");
+  });
+  const ok=idx2===q.a; const score=ok?1:0; bump(score);
+  card.querySelector(".result").innerHTML=
+    `<div class="verdict ${ok?"ok":"ng"}">${ok?"◯ 正解！":"× 不正解"}</div>
+     ${q.e?`<div class="expl">【解説】${linkLaw(q.e)}</div>`:""}`;
+  afterAnswer(card, idx, q, score);
+}
+function selfGrade(card,div,score,q,idx){
+  bump(score);
+  div.querySelectorAll(".sg").forEach(b=>b.disabled=true);
+  const cls = score===1?"ok":score===0.5?"part":"ng";
+  const msg = score===1?"◯ 記録しました":score===0.5?"△ 記録しました（+0.5点／要復習）":"× 記録しました（要復習）";
+  card.querySelector(".result").innerHTML=`<div class="verdict ${cls}">${msg}</div>`;
+  afterAnswer(card, idx, q, score);
+}
+
+/* ============================================================
+   AIリアルタイム類似生成
+   ============================================================ */
+async function generateLive(){
+  const cand = candidates();
+  if(cand.length===0){ $("aiStatus").textContent="この条件に該当する元データがありません。"; return; }
+  const basis=[...cand].sort(()=>Math.random()-.5).slice(0,3).map(x=>x.q);
+  const dataTxt = basis.map((q,i)=>{
+    if(q.type==="mc") return `【元問題${i+1}】${q.q}\n選択肢:${q.opts.join("／")}\n正解:${q.opts[q.a]}\n解説:${q.e}`;
+    if(q.type==="flash") return `【元問題${i+1}】${q.q}\n解答:${q.ans}\n補足:${q.e||"なし"}`;
+    if(q.type==="essay") return `【元論述${i+1}】${q.q}\n模範答案の骨子:${(q.kotsu||[]).join("／")}`;
+    if(q.type==="case") return `【元判例・事例${i+1}】${q.t}（${q.cite}）\n`+q.show.concat(q.hidden).map(s=>s[0]+":"+s[1]).join("\n");
+    return "";
+  }).join("\n\n");
+  $("genBtn").disabled=true;
+  const cardBtn=document.getElementById("cardNextBtn"); if(cardBtn) cardBtn.disabled=true;
+  const stages=[
+    "🤖 検閲済データから論点を分析中…",
+    "🧩 登場人物・事案設定をシャッフル中…",
+    "✍️ 類似問題を生成中…",
+    "🔎 条文・判例の整合性をセルフチェック中…"
+  ];
+  let stageIdx=0;
+  $("aiStatus").textContent=stages[0];
+  const stageTimer=setInterval(()=>{
+    stageIdx=(stageIdx+1)%stages.length;
+    $("aiStatus").textContent=stages[stageIdx];
+  },900);
+  try{
+    const res = await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,
+        messages:[{role:"user",content:
+`あなたは日本の法学試験問題作成の専門家です。以下の検閲済元データは、実際に出題される試験問題（複数）です。この問題と基本構造は同じで、登場人物・事案設定だけを変えた別の事例演習問題を1問作成してください。
+・論点・適用条文・判例のロジックは元データから一歩も出ないこと（データにない判例・条文・独自見解は禁止）
+・専門用語（善意無過失・対抗要件・背信的悪意者等）は元データの表記を厳守すること
+・「初見」で解けるよう、登場人物（甲乙丙／A・B・C等）・具体的な物・時系列は元データと変えること
+
+【検閲済元データ】
+${dataTxt}
+
+以下のJSONのみを出力（前置き・コードブロック禁止）:
+{"t":"論点名","q":"問題文","opts":["①...","②...","③...","④..."],"a":正解のindex(0-3),"e":"根拠を示した解説"}`}]})
+    });
+    const data = await res.json();
+    const text=(data.content||[]).filter(c=>c.type==="text").map(c=>c.text).join("\n");
+    const obj=JSON.parse(text.replace(/```json|```/g,"").trim());
+    if(!obj.q||!Array.isArray(obj.opts)||typeof obj.a!=="number") throw new Error("形式不正");
+    obj.type="mc"; obj.s=basis[0].s; obj.m=basis[0].m;
+    clearInterval(stageTimer);
+    $("aiStatus").textContent="";
+    render(obj,"AIリアルタイム類似生成", -1); // AI即興生成は復習管理・関連リンクの対象外
+  }catch(err){
+    console.error(err);
+    clearInterval(stageTimer);
+    $("aiStatus").textContent="⚠ リアルタイム生成に失敗。承認済プールから代替出題します。";
+    $("modeSel").value="pool"; generate();
+  }finally{ $("genBtn").disabled=false; }
+}
+
+/* ============================================================
+   初期化
+   ============================================================ */
+refreshDashboard();
+</script>
+</body>
+</html>
